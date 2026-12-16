@@ -1,0 +1,30 @@
+# gffcompare v0.12.10 | Command line was:
+#gffcompare -r results/chrIII_hardmasked/reference.cds.gtf -o results/chrIII_hardmasked/gffcmp results/chrIII_hardmasked/prediction.cds.gtf
+#
+
+#= Summary for dataset: results/chrIII_hardmasked/prediction.cds.gtf 
+#     Query mRNAs :    1004 in    1004 loci  (337 multi-exon transcripts)
+#            (0 multi-transcript loci, ~1.0 transcripts per locus)
+# Reference mRNAs :     920 in     920 loci  (415 multi-exon)
+# Super-loci w/ reference transcripts:      822
+#-----------------| Sensitivity | Precision  |
+        Base level:    94.4     |    78.3    |
+        Exon level:    27.2     |    31.9    |
+      Intron level:    32.4     |    52.7    |
+Intron chain level:    17.6     |    21.7    |
+  Transcript level:    44.0     |    40.3    |
+       Locus level:    44.0     |    40.3    |
+
+     Matching intron chains:      73
+       Matching transcripts:     405
+              Matching loci:     405
+
+          Missed exons:     292/1839	( 15.9%)
+           Novel exons:     229/1569	( 14.6%)
+        Missed introns:     458/919	( 49.8%)
+         Novel introns:     113/565	( 20.0%)
+           Missed loci:      64/920	(  7.0%)
+            Novel loci:     125/1004	( 12.5%)
+
+ Total union super-loci across all input datasets: 947 
+1004 out of 1004 consensus transcripts written in results/chrIII_hardmasked/gffcmp.annotated.gtf (0 discarded as redundant)

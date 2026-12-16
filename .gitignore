@@ -1,0 +1,18 @@
+# Created by scripts/00_setup.sh
+envs/
+tools/
+
+# Created by scripts/01_get_data.sh and the later steps
+data/
+results/
+
+# Local editor / Claude Code settings
+.claude/
+.idea/
+.vscode/
+
+# Package caches
+cache/
+
+# Personal copies of the handout
+HANDOUT - *.md

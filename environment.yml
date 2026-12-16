@@ -1,0 +1,29 @@
+# Conda environment for the Tiberius genome annotation workshop (CPU only).
+# Create with:  mamba env create -f environment.yml
+name: tiberius-workshop
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - pip
+  # helper tools for masking, evaluation and file handling
+  - red            # de novo repeat detection / softmasking
+  - gffcompare     # compare predictions with a reference annotation
+  - gffread        # extract transcripts/proteins, GTF<->GFF3
+  - seqkit         # FASTA statistics
+  - samtools       # faidx for IGV
+  - pip:
+      # Plain TensorFlow (CPU on laptops). We deliberately do NOT use the
+      # [tensorflow]/[tf] extras, which pull ~4 GB of CUDA libraries.
+      - "tensorflow>=2.17,<2.21"
+      - "bricks2marble>=0.2.0"
+      - "hidten>=1.0.0"
+      - pydantic
+      - numpy
+      - biopython
+      - requests
+      - "packaging>=23.0"
+      - pandas
+      - rich
+      - pyyaml

@@ -1,0 +1,307 @@
+<title>Tiberius Fission Yeast Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: single reading column with a gene-model ruler in the header; steps run down a track line like exons along a transcript. */
+:root {
+  --bg: #f6f8f7;
+  --surface: #ffffff;
+  --fg: #17211f;
+  --muted: #56645f;
+  --line: #d5dedb;
+  --exon: #0e7c66;        /* CDS track colour */
+  --exon-soft: #dcefe9;
+  --intron: #b26b12;      /* intron / warning colour */
+  --intron-soft: #f7ead6;
+  --code-bg: #ecf1ef;
+  --font-display: "Literata", Georgia, "Times New Roman", serif;
+  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101615; --surface: #161e1c; --fg: #e3ebe8; --muted: #9aaba5; --line: #2a3633;
+    --exon: #4cc3a5; --exon-soft: #183a32; --intron: #e0a252; --intron-soft: #3a2a14; --code-bg: #1c2624;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101615; --surface: #161e1c; --fg: #e3ebe8; --muted: #9aaba5; --line: #2a3633;
+  --exon: #4cc3a5; --exon-soft: #183a32; --intron: #e0a252; --intron-soft: #3a2a14; --code-bg: #1c2624;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+.wrap { max-width: 760px; margin: 0 auto; }
+header { padding-block: 48px 28px; display: grid; gap: 14px; }
+.eyebrow { font-family: var(--font-mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--exon); }
+h1, h2 { font-family: var(--font-display); font-weight: 650; text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(30px, 6vw, 44px); }
+h2 { font-size: 25px; }
+h3 { font-size: 17px; margin: 18px 0 4px; }
+p { margin: 0; }
+.lede { color: var(--muted); font-size: 18px; max-width: 62ch; }
+.gene { width: 100%; max-width: 100%; height: auto; display: block; }
+.gene .exon { fill: var(--exon); }
+.gene .utr { fill: var(--exon-soft); stroke: var(--exon); stroke-width: 1; }
+.gene .intron { stroke: var(--intron); stroke-width: 2; fill: none; }
+.gene .axis { stroke: var(--line); stroke-width: 1; }
+.gene text { fill: var(--muted); font-family: var(--font-mono); font-size: 11px; }
+
+.facts { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; color: var(--muted); }
+.facts b { color: var(--fg); font-variant-numeric: tabular-nums; }
+
+nav.toc { border-block: 1px solid var(--line); padding-block: 14px; margin-bottom: 8px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 4px 20px; }
+nav.toc a { color: var(--fg); text-decoration: none; display: flex; gap: 10px; align-items: baseline; font-size: 15px; }
+nav.toc a:hover, nav.toc a:focus-visible { color: var(--exon); }
+nav.toc .t { margin-left: auto; font-family: var(--font-mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.num { font-family: var(--font-mono); font-size: 13px; color: var(--exon); font-weight: 600; }
+
+/* Steps sit on a vertical track like exons on a transcript */
+.steps { position: relative; display: grid; gap: 44px; padding-top: 28px; }
+.steps::before { content: ""; position: absolute; left: 11px; top: 40px; bottom: 0; border-left: 2px dashed var(--intron); opacity: .55; }
+section.step { position: relative; padding-left: 44px; display: grid; gap: 14px; min-width: 0; }
+section.step::before { content: ""; position: absolute; left: 2px; top: 6px; width: 20px; height: 26px; border-radius: 3px; background: var(--exon); }
+section.step.optional::before { background: var(--exon-soft); border: 2px solid var(--exon); }
+.step-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.time { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+
+.code { position: relative; min-width: 0; }
+pre { margin: 0; background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; overflow-x: auto; font-family: var(--font-mono); font-size: 14px; line-height: 1.5; }
+.code pre { padding-right: 70px; }
+code { font-family: var(--font-mono); font-size: .88em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+pre code { background: none; padding: 0; font-size: inherit; }
+pre.out { background: var(--surface); color: var(--muted); }
+.copy { position: absolute; top: 8px; right: 8px; font: 600 12px var(--font-body); color: var(--exon); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 3px 9px; cursor: pointer; }
+.copy:hover, .copy:focus-visible { border-color: var(--exon); outline: none; }
+
+.table-wrap { overflow-x: auto; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+td.n { font-variant-numeric: tabular-nums; font-family: var(--font-mono); font-size: 14px; }
+
+.q { background: var(--intron-soft); border-left: 3px solid var(--intron); padding: 10px 14px; border-radius: 0 6px 6px 0; }
+.q b { color: var(--intron); }
+.note { color: var(--muted); font-size: 15px; }
+ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+a { color: var(--exon); }
+.codes { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-family: var(--font-mono); font-size: 13px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 2px 10px; }
+.chip b { color: var(--exon); }
+footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+@media (prefers-reduced-motion: no-preference) { .copy { transition: border-color .15s; } }
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Genome annotation workshop · hands-on</div>
+  <h1>Annotating fission yeast with Tiberius</h1>
+  <p class="lede">Predict the protein-coding genes of <i>Schizosaccharomyces pombe</i> with a deep-learning gene finder on your own laptop, then check how good the predictions are and look at them in a genome browser.</p>
+  <svg class="gene" viewBox="0 0 760 64" role="img" aria-label="Gene model of gem1 on chromosome III: 13 coding exons connected by introns">
+    <line class="axis" x1="0" y1="54" x2="760" y2="54"/>
+    <text x="0" y="14">III:163,074</text><text x="760" y="14" text-anchor="end">165,561 · gem1, 13 exons</text>
+    <g id="gm"></g>
+  </svg>
+  <div class="facts">
+    <span>Genome <b>12.6 Mb</b></span><span>Reference genes <b>5,125</b></span><span>Model <b>fungi</b></span><span>GPU <b>not needed</b></span><span>RAM <b>≥ 4 GB free</b></span>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Steps">
+  <ol>
+    <li><a href="#setup"><span class="num">0</span>Setup<span class="t">10–20 min</span></a></li>
+    <li><a href="#data"><span class="num">1</span>Get the data<span class="t">1 min</span></a></li>
+    <li><a href="#mask"><span class="num">2</span>Repeat masking<span class="t">&lt; 1 min</span></a></li>
+    <li><a href="#run"><span class="num">3</span>Run Tiberius<span class="t">2–4 min</span></a></li>
+    <li><a href="#eval"><span class="num">4</span>Evaluate<span class="t">&lt; 1 min</span></a></li>
+    <li><a href="#igv"><span class="num">5</span>Explore in IGV<span class="t">15 min</span></a></li>
+    <li><a href="#hardmask"><span class="num">6</span>Bad masking<span class="t">~3 min</span></a></li>
+    <li><a href="#genome"><span class="num">7</span>Whole genome<span class="t">10–15 min</span></a></li>
+  </ol>
+</nav>
+
+<div class="steps">
+
+<section class="step" id="setup">
+  <div class="step-head"><span class="num">STEP 0</span><h2>Setup</h2><span class="time">ideally before the workshop</span></div>
+  <p>You need Linux or macOS (on Windows use WSL2) and conda/mamba (<a href="https://github.com/conda-forge/miniforge">Miniforge</a>), about 4 GB of free RAM and 4 GB of disk space.</p>
+  <div class="code"><pre><code>cd genome-annotation-workshop
+bash scripts/00_setup.sh
+conda activate tiberius-workshop</code></pre></div>
+  <p>This creates the conda environment <code>tiberius-workshop</code> (Python 3.12, TensorFlow, Red, gffcompare, gffread, seqkit, samtools), clones Tiberius into <code>tools/Tiberius</code> and downloads the pre-trained <b>fungi</b> model. It ends by printing the available models: angiosperms, chlorophyta, diatoms, fungi, insecta, mammalia, vertebrates.</p>
+  <p><b>Which model?</b> You normally don't train Tiberius for your species: you pick the pre-trained model for your clade. Look at the one we use:</p>
+  <div class="code"><pre><code>python tools/Tiberius/tiberius.py --show_cfg --model_cfg fungi</code></pre></div>
+  <p class="note">Note <code>softmasking: False</code>. This model ignores whether bases are lowercase (repeat-masked). The mammalian models come in a version that needs softmasked input.</p>
+</section>
+
+<section class="step" id="data">
+  <div class="step-head"><span class="num">STEP 1</span><h2>Get the data</h2></div>
+  <div class="code"><pre><code>bash scripts/01_get_data.sh</code></pre></div>
+  <p>Downloads the genome and the official annotation from Ensembl Fungi into <code>data/</code>:</p>
+  <div class="table-wrap"><table>
+    <tr><th>File</th><th>Content</th></tr>
+    <tr><td><code>pombe_genome.fa</code></td><td>the nuclear chromosomes I, II, III</td></tr>
+    <tr><td><code>pombe_chrIII.fa</code></td><td>chromosome III only (2.45 Mb), the quick test case</td></tr>
+    <tr><td><code>pombe_reference.gtf</code><br><code>pombe_reference_chrIII.gtf</code></td><td>protein-coding genes of the reference (5,125 / 920 genes)</td></tr>
+  </table></div>
+  <div class="q"><b>Look:</b> which feature types does the reference contain?<br><code>cut -f3 data/pombe_reference_chrIII.gtf | sort | uniq -c</code></div>
+</section>
+
+<section class="step" id="mask">
+  <div class="step-head"><span class="num">STEP 2</span><h2>Repeat masking</h2></div>
+  <p>Repeats (transposons, low-complexity sequence) can look like genes. Before annotation, repeats are usually <b>softmasked</b>: written in lowercase so that tools can treat them specially. We use <b>Red</b>, which finds repeats de novo from k-mer statistics.</p>
+  <div class="code"><pre><code>bash scripts/02_mask_repeats.sh</code></pre></div>
+  <p>Results in <code>results/masking/</code>: the softmasked genome, a BED file of repeats for IGV, and a hard-masked chromosome III (repeats replaced by N). The script reports:</p>
+  <pre class="out">I: 41.2% of 5,579,133 bp masked
+II: 42.3% of 4,539,804 bp masked
+III: 44.4% of 2,452,883 bp masked
+coding bases masked by Red: 26.7% of 7,151,692</pre>
+  <div class="q"><b>Question:</b> <i>S. pombe</i> has a compact genome with only a few percent repeats. Is 42% plausible? What does it mean that a quarter of all coding bases were called repeats? Keep this in mind for step 6.</div>
+</section>
+
+<section class="step" id="run">
+  <div class="step-head"><span class="num">STEP 3</span><h2>Run Tiberius</h2><span class="time">~2 min on 4 cores</span></div>
+  <div class="code"><pre><code>bash scripts/03_run_tiberius.sh data/pombe_chrIII.fa results/chrIII</code></pre></div>
+  <p>The script runs:</p>
+  <pre class="out">python tools/Tiberius/tiberius.py \
+    --genome data/pombe_chrIII.fa \
+    --model_cfg fungi \
+    --batch_size 4 \
+    --out tiberius.gtf tiberius.gff3 \
+    --protseq tiberius.proteins.faa \
+    --codingseq tiberius.cds.fna</pre>
+  <ul>
+    <li><code>--model_cfg fungi</code>: the clade model; weights are downloaded on first use.</li>
+    <li><code>--batch_size</code>: how many 100 kb windows are processed at once. 4 needs about 3 GB RAM. If your laptop runs out of memory, use <code>BATCH_SIZE=1 bash scripts/03_run_tiberius.sh …</code> (about 2.4 GB, twice as slow).</li>
+    <li><code>--out</code> takes one or more files; the extension chooses GTF or GFF3.</li>
+    <li><code>--protseq</code>, <code>--codingseq</code>: protein and CDS sequences of the predicted genes.</li>
+  </ul>
+  <p class="note">While it runs: Tiberius cuts the genome into overlapping windows, a neural network (convolutional and LSTM layers) scores every base, and a hidden Markov model layer turns the scores into consistent gene structures with start codon, exons, splice sites and stop codon, on both strands at once. Warnings about CUDA or AVX-512 are harmless on a CPU.</p>
+  <div class="code"><pre><code>cd results/chrIII
+head -20 tiberius.gtf
+awk '$3=="gene"' tiberius.gtf | wc -l
+awk '$3=="intron"' tiberius.gtf | wc -l
+seqkit stats tiberius.proteins.faa
+cd -</code></pre></div>
+  <div class="q"><b>Questions:</b> How many genes did Tiberius find on chromosome III (the reference has 920)? What fraction has at least one intron? Does Tiberius predict UTRs or alternative transcripts?</div>
+</section>
+
+<section class="step" id="eval">
+  <div class="step-head"><span class="num">STEP 4</span><h2>How good is it?</h2></div>
+  <div class="code"><pre><code>bash scripts/04_evaluate.sh results/chrIII/tiberius.gtf data/pombe_reference_chrIII.gtf</code></pre></div>
+  <p>Tiberius predicts only the coding part (CDS) of genes, while the reference also has UTRs. The script reduces both files to CDS before running gffcompare. Expected result:</p>
+  <div class="table-wrap"><table>
+    <tr><th>Level</th><th>Sensitivity</th><th>Precision</th></tr>
+    <tr><td>Base</td><td class="n">98.9</td><td class="n">98.4</td></tr>
+    <tr><td>Exon</td><td class="n">91.7</td><td class="n">92.8</td></tr>
+    <tr><td>Intron</td><td class="n">92.2</td><td class="n">93.1</td></tr>
+    <tr><td>Intron chain</td><td class="n">86.0</td><td class="n">85.2</td></tr>
+    <tr><td>Transcript</td><td class="n">90.1</td><td class="n">91.4</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Sensitivity</b>: fraction of reference features predicted correctly.</li>
+    <li><b>Precision</b>: fraction of predicted features that are correct.</li>
+    <li><b>Transcript level</b>: every exon boundary of the gene is exactly right.</li>
+  </ul>
+  <p>Nine out of ten genes are predicted exactly, without training on <i>S. pombe</i> and without RNA-seq or protein evidence. The script also counts gffcompare class codes of the predicted transcripts on chromosome III:</p>
+  <div class="codes">
+    <span class="chip"><b>=</b> exact · 829</span><span class="chip"><b>j</b> other splice junction · 29</span><span class="chip"><b>u</b> no reference nearby · 19</span><span class="chip"><b>m</b> intron retained · 10</span><span class="chip"><b>o</b> other overlap · 9</span><span class="chip"><b>c</b> contained · 5</span>
+  </div>
+  <p class="note">Full list of class codes in the <a href="https://ccb.jhu.edu/software/stringtie/gffcompare.shtml">gffcompare manual</a>.</p>
+  <div class="q"><b>Try:</b> evaluate without the CDS step and see why it matters.<br><code>gffcompare -r data/pombe_reference_chrIII.gtf -o results/chrIII/raw results/chrIII/tiberius.gtf</code><br><code>sed -n '/Sensitivity/,/Locus/p' results/chrIII/raw.stats</code></div>
+</section>
+
+<section class="step" id="igv">
+  <div class="step-head"><span class="num">STEP 5</span><h2>Look at the genes in IGV</h2></div>
+  <p>Use <a href="https://igv.org/doc/desktop/#DownloadPage/">IGV desktop</a> or the web app at <a href="https://igv.org/app">igv.org/app</a>; files stay on your computer.</p>
+  <ul>
+    <li><b>Genome:</b> <i>Genomes → Load Genome from File</i>, choose <code>data/pombe_genome.fa</code> (web app: select it together with <code>pombe_genome.fa.fai</code>).</li>
+    <li><b>Tracks:</b> <i>File → Load from File</i> (web app: <i>Tracks → Local File</i>): <code>data/pombe_reference_chrIII.gtf</code>, <code>results/chrIII/tiberius.gff3</code>, <code>results/masking/pombe_genome.repeats.bed</code>.</li>
+  </ul>
+  <div class="table-wrap"><table>
+    <tr><th>Go to</th><th>What you see</th></tr>
+    <tr><td><code>III:163000-165700</code></td><td><i>gem1</i>: 13 exons, predicted perfectly (=)</td></tr>
+    <tr><td><code>III:200000-201100</code></td><td>g72: one splice site differs from the reference (j)</td></tr>
+    <tr><td><code>III:427300-428900</code></td><td>g155: a reference intron is (partly) retained in the prediction (m)</td></tr>
+    <tr><td><code>III:1844800-1846400</code></td><td>SPCC1223.04c: a reference gene Tiberius missed</td></tr>
+    <tr><td><code>III:6000-18000</code></td><td>g1, g2: two identical-length predictions with no reference gene (u), near the telomere</td></tr>
+  </table></div>
+  <div class="q"><b>Question:</b> For one disagreement, who is right? Zoom in to the bases at the splice sites: introns usually start with GT and end with AG. Are the Red repeats really repeats?</div>
+</section>
+
+<section class="step" id="hardmask">
+  <div class="step-head"><span class="num">STEP 6</span><h2>Exercise: what bad masking does</h2></div>
+  <p>Some pipelines replace repeats with N (hardmasking) before gene finding. Run Tiberius on chromosome III hard-masked with Red's mask:</p>
+  <div class="code"><pre><code>bash scripts/03_run_tiberius.sh results/masking/pombe_chrIII.hardmasked.fa results/chrIII_hardmasked
+bash scripts/04_evaluate.sh results/chrIII_hardmasked/tiberius.gtf data/pombe_reference_chrIII.gtf</code></pre></div>
+  <p>Compare transcript-level sensitivity with step 4: it drops from about <b>90%</b> to about <b>44%</b>. Load <code>results/chrIII_hardmasked/tiberius.gff3</code> into IGV next to the other tracks.</p>
+  <div class="q"><b>Discussion:</b> When is masking useful, and how would you check that a repeat library is sensible before using it? For larger, repeat-rich genomes the usual route is RepeatModeler plus RepeatMasker, followed by a check of how many coding bases were masked.</div>
+</section>
+
+<section class="step optional" id="genome">
+  <div class="step-head"><span class="num">STEP 7</span><h2>The whole genome</h2><span class="time">optional · 10–15 min</span></div>
+  <div class="code"><pre><code>bash scripts/03_run_tiberius.sh data/pombe_genome.fa results/genome
+bash scripts/04_evaluate.sh results/genome/tiberius.gtf data/pombe_reference.gtf</code></pre></div>
+  <p>Needs about 5.4 GB RAM with the default batch size of 4 (with <code>BATCH_SIZE=1</code>: 4.5 GB, but more than twice as long). Expected: 4,970 predicted genes, transcript-level sensitivity 89.6% and precision 92.4%. If you run out of time, the instructor's results are in <code>precomputed/genome/</code>.</p>
+</section>
+
+</div>
+
+<footer>
+  <h3>Going further</h3>
+  <ul>
+    <li>Other clades: <code>--model_cfg insecta</code>, <code>vertebrates</code>, <code>angiosperms</code>, <code>diatoms</code>, <code>chlorophyta</code>, <code>mammalia_softmasking_v2</code> (needs a softmasked genome).</li>
+    <li>On a GPU server Tiberius handles large mammalian genomes; <code>--singularity</code> runs it in the official container.</li>
+    <li>Tiberius with RNA-seq and protein evidence: <a href="https://github.com/Gaius-Augustus/Paludamentum">Paludamentum</a>.</li>
+    <li>Completeness of the predicted proteome: <code>busco -i results/genome/tiberius.proteins.faa -m proteins -l fungi</code></li>
+    <li>Tiberius: <a href="https://github.com/Gaius-Augustus/Tiberius">github.com/Gaius-Augustus/Tiberius</a> · Gabriel et al. (2024) <i>Bioinformatics</i>, <a href="https://doi.org/10.1093/bioinformatics/btae685">doi:10.1093/bioinformatics/btae685</a></li>
+  </ul>
+</footer>
+</div>
+
+<script>
+// gem1 (g59) CDS exons from the Tiberius prediction, drawn to scale
+(function () {
+  const exons = [[163074,163175],[163219,163294],[163357,163493],[163541,163696],[163754,163819],[163864,163906],[163959,164291],[164338,164726],[164783,164884],[164931,165059],[165104,165178],[165229,165336],[165385,165561]];
+  const start = 163074, end = 165561, W = 760, y = 34, h = 18;
+  const x = p => (p - start) / (end - start) * W;
+  const ns = "http://www.w3.org/2000/svg", g = document.getElementById("gm");
+  exons.forEach((e, i) => {
+    if (i > 0) {
+      const a = x(exons[i - 1][1]), b = x(e[0]), m = (a + b) / 2;
+      const p = document.createElementNS(ns, "polyline");
+      p.setAttribute("points", `${a},${y + h / 2} ${m},${y - 4} ${b},${y + h / 2}`);
+      p.setAttribute("class", "intron"); g.appendChild(p);
+    }
+    const r = document.createElementNS(ns, "rect");
+    r.setAttribute("x", x(e[0])); r.setAttribute("y", y);
+    r.setAttribute("width", Math.max(2, x(e[1]) - x(e[0]))); r.setAttribute("height", h);
+    r.setAttribute("rx", 2); r.setAttribute("class", "exon"); g.appendChild(r);
+  });
+})();
+
+document.querySelectorAll(".code").forEach(box => {
+  const btn = document.createElement("button");
+  btn.className = "copy"; btn.type = "button"; btn.textContent = "Copy";
+  btn.addEventListener("click", () => {
+    const text = box.querySelector("code").innerText;
+    const done = () => { btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy", 1400); };
+    const fallback = () => {
+      const range = document.createRange(); range.selectNodeContents(box.querySelector("code"));
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      btn.textContent = "Press Ctrl+C";
+    };
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+  });
+  box.appendChild(btn);
+});
+</script>

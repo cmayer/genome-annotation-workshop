@@ -1,0 +1,46 @@
+---------------------------------------------------------------------------------------------------
+|                                   Tiberius genome annotation                                    |
+---------------------------------------------------------------------------------------------------
+
+> target genome file: ./data/workshop/pombe_genome.fa
+> output annotation file: ./results/full/tiberius.gtf
+> maximal chunk length: 100080
+> forced divisors of the chunk length: [2, 9, 278]
+> minimal sequence size: 1000
+> group size limit: 100000000
+> reprediction factor: 0.5
+> repredict exons near boundaries: None
+> postprocessing: True
+> chunk length: 100080
+> batch size: 4
+> minimum sequence length: 1000
+> Softmasking: False
+> HMM parallel factor: 278
+> Spliced stop reprediction: True
+
+Split 3 sequences into 1 group.
+
+==============================================Group 1==============================================
+> sequences: 3
+             I, II, III
+> chunk length: 100080
+
+[0.0312s] Start initial prediction of 127 chunks.
+[492.9959s] Searching for errors.
+[493.0883s] Mismatches: 41 (+) | 31 (-) | 2 (+/-). Repredicting 74 chunks.
+[612.1072s] Merging repredictions.
+[612.1202s] Forming transcripts.
+[612.3670s] Creating annotation.
+[612.5248s] Predicted 4,997 genes. Calling postprocessing function.
+[614.2456s] Removed 27 genes by postprocessing. Writing annotation containing 4,970 genes to file.
+[614.2742s] Done.
+
+---------------------------------------------------------------------------------------------------
+|                                            Finished                                             |
+---------------------------------------------------------------------------------------------------
+> genes predicted by Tiberius: 4,997
+> genes after postprocessing: 4,970
+> annotated sequences: 3 (12,571,820 nt)
+> time: 10m 14s
+> peak memory: 5.12 GiB
+---------------------------------------------------------------------------------------------------

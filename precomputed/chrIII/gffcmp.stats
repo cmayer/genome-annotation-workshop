@@ -1,0 +1,30 @@
+# gffcompare v0.12.10 | Command line was:
+#gffcompare -r results/chrIII/reference.cds.gtf -o results/chrIII/gffcmp results/chrIII/prediction.cds.gtf
+#
+
+#= Summary for dataset: results/chrIII/prediction.cds.gtf 
+#     Query mRNAs :     907 in     907 loci  (419 multi-exon transcripts)
+#            (0 multi-transcript loci, ~1.0 transcripts per locus)
+# Reference mRNAs :     920 in     920 loci  (415 multi-exon)
+# Super-loci w/ reference transcripts:      882
+#-----------------| Sensitivity | Precision  |
+        Base level:    98.9     |    98.4    |
+        Exon level:    91.7     |    92.8    |
+      Intron level:    92.2     |    93.1    |
+Intron chain level:    86.0     |    85.2    |
+  Transcript level:    90.1     |    91.4    |
+       Locus level:    90.1     |    91.4    |
+
+     Matching intron chains:     357
+       Matching transcripts:     829
+              Matching loci:     829
+
+          Missed exons:      73/1839	(  4.0%)
+           Novel exons:      63/1817	(  3.5%)
+        Missed introns:      48/919	(  5.2%)
+         Novel introns:      42/910	(  4.6%)
+           Missed loci:      35/920	(  3.8%)
+            Novel loci:      23/907	(  2.5%)
+
+ Total union super-loci across all input datasets: 905 
+907 out of 907 consensus transcripts written in results/chrIII/gffcmp.annotated.gtf (0 discarded as redundant)

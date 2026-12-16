@@ -1,0 +1,58 @@
+2026-12-15 22:20:26,094 - Model Config File: ./tools/Tiberius/model_cfg/fungi.yaml
+2026-12-15 22:20:26,108 - Using existing model weights file at ./tools/Tiberius/tiberius/../model_weights/fungi .
+2026-12-15 22:20:26.298924: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-15 22:20:26.299152: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-15 22:20:26.334565: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX_VNNI AVX_VNNI_INT8 AVX_NE_CONVERT FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-12-15 22:20:27.117253: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-12-15 22:20:27.117571: I external/local_xla/xla/tsl/cuda/cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+2026-12-15 22:20:27,326 - 
+2026-12-15 22:20:27.340319: E external/local_xla/xla/stream_executor/cuda/cuda_platform.cc:51] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: CUDA_ERROR_NO_DEVICE: no CUDA-capable device is detected
+2026-12-15 22:20:28.589362: E tensorflow/core/util/util.cc:131] oneDNN supports DT_INT32 only on platforms with AVX-512. Falling back to the default Eigen-based implementation if present.
+Tiberius took 3.8774 minutes to execute.
+----------------------------------------------------------
+|                                   Tiberius genome annotation                                    |
+---------------------------------------------------------------------------------------------------
+
+> target genome file: ./data/pombe_chrIII.fa
+> output annotation file: ./results/chrIII/tiberius.gtf
+> maximal chunk length: 100080
+> forced divisors of the chunk length: [2, 9, 278]
+> minimal sequence size: 1000
+> group size limit: 100000000
+> reprediction factor: 0.5
+> repredict exons near boundaries: None
+> postprocessing: True
+> chunk length: 100080
+> batch size: 4
+> minimum sequence length: 1000
+> Softmasking: False
+> HMM parallel factor: 278
+> Spliced stop reprediction: True
+
+Split 1 sequence into 1 group.
+
+==============================================Group 1==============================================
+> sequences: 1
+             III
+> chunk length: 100080
+
+[0.0066s] Start initial prediction of 25 chunks.
+[183.3275s] Searching for errors.
+[183.3409s] Mismatches: 8 (+) | 2 (-) | 1 (+/-). Repredicting 11 chunks.
+[227.4166s] Merging repredictions.
+[227.4191s] Forming transcripts.
+[227.4731s] Creating annotation.
+[227.6085s] Predicted 911 genes. Calling postprocessing function.
+[227.9628s] Removed 4 genes by postprocessing. Writing annotation containing 907 genes to file.
+[227.9689s] Done.
+
+---------------------------------------------------------------------------------------------------
+|                                            Finished                                             |
+---------------------------------------------------------------------------------------------------
+> genes predicted by Tiberius: 911
+> genes after postprocessing: 907
+> annotated sequences: 1 (2,452,883 nt)
+> time: 3m 48s
+> peak memory: 3.05 GiB
+---------------------------------------------------------------------------------------------------
