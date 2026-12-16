@@ -23,7 +23,8 @@ Then follow [HANDOUT.md](HANDOUT.md).
 ## Layout
 
 ```
-environment.yml          conda env: Python 3.12, TensorFlow (CPU), Red, gffcompare, gffread, seqkit, samtools
+environment.yml          conda env: Python 3.12, Red, gffcompare, gffread, seqkit, samtools
+requirements.txt         Python packages: TensorFlow (CPU), hidten, bricks2marble, ...
 scripts/00_setup.sh      create env, clone Tiberius (pinned commit), download fungi weights
 scripts/01_get_data.sh   download genome + annotation (Ensembl Fungi release 63) -> data/
 scripts/02_mask_repeats.sh  Red softmasking, repeat BED, hard-masked chrIII -> results/masking/
@@ -57,7 +58,7 @@ size that needed 9.4 GB RAM here**; always pass it on laptops.
   `envs/.pkgs` cache, `data/raw/` and `tools/Tiberius/model_weights/` as a fallback.
 - **No CUDA extras.** Tiberius' `pip install .[from_source]` and the
   `hidten[tensorflow]` / `bricks2marble[tf]` extras pull `tensorflow[and-cuda]`
-  (~4 GB of NVIDIA libraries). `environment.yml` installs plain `tensorflow`
+  (~4 GB of NVIDIA libraries). `requirements.txt` installs plain `tensorflow`
   and the packages without extras, and Tiberius with `--no-deps`.
 - **Harmless warnings** in the Tiberius log on CPU: `failed call to cuInit …
   CUDA_ERROR_NO_DEVICE` and `oneDNN supports DT_INT32 only on platforms with AVX-512`.

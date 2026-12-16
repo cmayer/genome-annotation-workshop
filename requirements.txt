@@ -1,0 +1,15 @@
+# Python packages for Tiberius, installed by scripts/00_setup.sh into the
+# tiberius-workshop conda environment.
+# Plain TensorFlow (CPU on laptops). We deliberately do NOT use the
+# [tensorflow]/[tf] extras, which pull ~4 GB of CUDA libraries.
+tensorflow>=2.17,<2.21
+bricks2marble>=0.2.0
+hidten>=1.0.0
+pydantic
+numpy
+biopython
+requests
+packaging>=23.0
+pandas
+rich
+pyyaml
