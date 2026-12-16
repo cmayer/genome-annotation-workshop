@@ -134,7 +134,8 @@ footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line);
 <section class="step" id="setup">
   <div class="step-head"><span class="num">STEP 0</span><h2>Setup</h2><span class="time">ideally before the workshop</span></div>
   <p>You need Linux or macOS (on Windows use WSL2) and conda/mamba (<a href="https://github.com/conda-forge/miniforge">Miniforge</a>), about 4 GB of free RAM and 4 GB of disk space.</p>
-  <div class="code"><pre><code>cd genome-annotation-workshop
+  <div class="code"><pre><code>git clone https://github.com/cmayer/genome-annotation-workshop.git
+cd genome-annotation-workshop
 bash scripts/00_setup.sh
 conda activate tiberius-workshop</code></pre></div>
   <p>This creates the conda environment <code>tiberius-workshop</code> (Python 3.12, TensorFlow, Red, gffcompare, gffread, seqkit, samtools), clones Tiberius into <code>tools/Tiberius</code> and downloads the pre-trained <b>fungi</b> model. It ends by printing the available models: angiosperms, chlorophyta, diatoms, fungi, insecta, mammalia, vertebrates.</p>

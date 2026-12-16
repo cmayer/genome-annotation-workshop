@@ -8,6 +8,18 @@ deep-learning gene finder [Tiberius](https://github.com/Gaius-Augustus/Tiberius)
 with Red, evaluate against the Ensembl reference with gffcompare, and inspect
 genes in IGV.
 
+## Quick start for participants
+
+```bash
+git clone https://github.com/cmayer/genome-annotation-workshop.git
+cd genome-annotation-workshop
+bash scripts/00_setup.sh
+conda activate tiberius-workshop
+bash scripts/01_get_data.sh
+```
+
+Then follow [HANDOUT.md](HANDOUT.md).
+
 ## Layout
 
 ```

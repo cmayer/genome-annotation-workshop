@@ -26,6 +26,7 @@ at them in a genome browser.
 ## 0. Setup
 
 ```bash
+git clone https://github.com/cmayer/genome-annotation-workshop.git
 cd genome-annotation-workshop
 bash scripts/00_setup.sh
 conda activate tiberius-workshop
