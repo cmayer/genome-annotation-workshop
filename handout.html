@@ -218,7 +218,9 @@ cd -</code></pre></div>
     <span class="chip"><b>=</b> exact · 829</span><span class="chip"><b>j</b> other splice junction · 29</span><span class="chip"><b>u</b> no reference nearby · 19</span><span class="chip"><b>m</b> intron retained · 10</span><span class="chip"><b>o</b> other overlap · 9</span><span class="chip"><b>c</b> contained · 5</span>
   </div>
   <p class="note">Full list of class codes in the <a href="https://ccb.jhu.edu/software/stringtie/gffcompare.shtml">gffcompare manual</a>.</p>
-  <div class="q"><b>Try:</b> evaluate without the CDS step and see why it matters.<br><code>gffcompare -r data/pombe_reference_chrIII.gtf -o results/chrIII/raw results/chrIII/tiberius.gtf</code><br><code>sed -n '/Sensitivity/,/Locus/p' results/chrIII/raw.stats</code></div>
+  <div class="q"><b>Try:</b> evaluate without the CDS step and see why it matters.</div>
+  <div class="code"><pre><code>gffcompare -r data/pombe_reference_chrIII.gtf -o results/chrIII/raw results/chrIII/tiberius.gtf
+sed -n '/Sensitivity/,/Locus/p' results/chrIII/raw.stats</code></pre></div>
 </section>
 
 <section class="step" id="igv">
